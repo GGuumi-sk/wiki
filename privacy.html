@@ -449,9 +449,9 @@ html[data-theme="dark"] .sit-b:hover{border-color:#6fd39b;color:#6fd39b}
 .legal .note{background:var(--box);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
 .legal .note .nh{display:block;font-weight:700;color:var(--warn);margin-bottom:4px}
 .legal .ok{background:var(--okbg);border:1px solid var(--okline);border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
-.legal .kv{margin:10px 0;border-collapse:collapse;width:100%;font-size:14px}
-.legal .kv th,.legal .kv td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
-.legal .kv th{background:var(--bg2);font-weight:700;white-space:nowrap;width:34%}
+.legal .dtable{display:table;table-layout:fixed;margin:12px 0;border-collapse:collapse;width:100%;font-size:14px}
+.legal .dtable th,.legal .dtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+.legal .dtable th{background:var(--bg2);font-weight:700;white-space:nowrap;width:34%}
 .legal .backlinks{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
 .legal .backlinks a{margin-right:14px}
 .noscript{padding:10px 14px;background:var(--warnbg);border-bottom:1px solid var(--warnline);color:var(--fg);font-size:13.5px;text-align:center}
@@ -462,7 +462,7 @@ html[data-theme="dark"] .sit-b:hover{border-color:#6fd39b;color:#6fd39b}
   .legal{font-size:15px}
   .legal h1{font-size:22px}
   .legal h2{font-size:17.5px}
-  .legal .kv th{width:40%}
+  .legal .dtable th{width:40%}
 }
 </style>
 </head>
@@ -491,9 +491,9 @@ html[data-theme="dark"] .sit-b:hover{border-color:#6fd39b;color:#6fd39b}
 
       <h2>2. 브라우저에 저장되는 정보(localStorage)</h2>
       <p>화면 설정을 기억하기 위해 이용자의 브라우저 저장소에 다음 두 가지만 저장합니다. 둘 다 서버로 전송되지 않고, 다른 사람과 공유되지 않습니다.</p>
-      <table class="kv">
-        <tr><th>저장 키</th><td><code>saenae-theme</code> · 화면 모드(라이트/다크)</td></tr>
-        <tr><th>저장 키</th><td><code>saenae-sb</code> · 사이드바 접힘/펼침 상태</td></tr>
+      <table class="dtable">
+        <tr><th>화면 모드</th><td><code>saenae-theme</code> — 라이트/다크 설정</td></tr>
+        <tr><th>사이드바 상태</th><td><code>saenae-sb</code> — 접힘/펼침 상태</td></tr>
         <tr><th>보관 기간</th><td>이용자가 지우기 전까지 브라우저에 남습니다.</td></tr>
         <tr><th>삭제 방법</th><td>브라우저 설정에서 이 사이트의 사이트 데이터(쿠키 및 저장소)를 삭제하면 바로 지워집니다.</td></tr>
       </table>
