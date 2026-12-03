@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<script>window.EN_VER="0334a16de9";</script>
+<script>window.EN_VER="8c7052caaa";</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1962979284683698" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -13702,6 +13702,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       back: inn('#backBtn'), top: inn('#topBtn'), share: inn('#shareLb'),
       footTitle: inn('#footTitle'), footBody: inn('#footBody'), footLinks: inn('#footLinks'), footMeta: inn('#footMeta'),
       qPh: (document.getElementById('q') || {}).placeholder || '',
+      csPh: (document.getElementById('csInput') || {}).placeholder || '',
       qLabel: (document.getElementById('q') || {}).getAttribute ? document.getElementById('q').getAttribute('aria-label') : '',
       sbFPh: (document.getElementById('sbFilter') || {}).placeholder || '',
       menuLabel: (document.getElementById('menuBtn') || {}).getAttribute ? document.getElementById('menuBtn').getAttribute('aria-label') : '',
@@ -13892,6 +13893,15 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     try{ prepare(mainSection); }catch(e){}
     wireConsult();
     wireSits();
+  }
+
+  function fixPlaceholders(){
+    var en = isEN(), q = document.getElementById('q');
+    if(q) q.placeholder = en ? (window.innerWidth < 700 ? EN.ui.phNarrow : EN.ui.phWide) : (UI_ORIG.qPh || '');
+    var ci = document.getElementById('csInput');
+    if(ci) ci.placeholder = en ? EN.ui.csPh : (UI_ORIG.csPh || '');
+    var cf = document.getElementById('csFilter') || document.getElementById('sbFilter');
+    if(cf) cf.placeholder = en ? EN.ui.sbFilterPh : (UI_ORIG.sbFPh || '');
   }
 
   function applyLangNow(lang, opts){
