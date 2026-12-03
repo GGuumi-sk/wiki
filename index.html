@@ -13403,7 +13403,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       '<div class="cs-rank">' + (idx + 1) + '</div>' +
       '<div class="cs-main"><div class="cs-tags"><span class="tag">' + esc(catLabel(d.dataset.cat)) + '</span>' + h + '</div>' +
       '<a class="cs-ttl" href="#doc-' + d.dataset.slug + '" data-doc="' + d.dataset.slug + '">' + esc(d.dataset.title) + '</a>' +
-      (d.dataset.nick ? '<span class="cs-nk">쉬운 말 · ' + esc(d.dataset.nick) + '</span>' : '') +
+      (d.dataset.nick ? '<span class="cs-nk">' + esc(ti('nickPre')) + esc(d.dataset.nick) + '</span>' : '') +
       '<p class="cs-rx"><b>' + esc(ti('consultRx')) + '</b> · ' + esc(d.dataset.rx || '') + '</p></div>' +
       '<button class="cs-go" type="button" data-doc="' + d.dataset.slug + '">' + esc(ti('consultRead')) + '</button></div>';
   }
@@ -13733,6 +13733,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     var q = document.getElementById('q');
     if(q){
       q.setAttribute('aria-label', en ? u.searchLabel : UI_ORIG.qLabel);
+      q.placeholder = en ? (window.innerWidth < 700 ? u.phNarrow : u.phWide) : UI_ORIG.qPh;
     }
     var sf = document.getElementById('sbFilter');
     if(sf) sf.placeholder = en ? u.sbFilterPh : UI_ORIG.sbFPh;
