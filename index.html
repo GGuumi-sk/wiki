@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<script>window.EN_VER="89018955b6";</script>
+<script>window.EN_VER="e2de2c5627";</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1962979284683698" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -12796,7 +12796,14 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     'boundaries':'boundary', 'boundary':'boundaries', 'reply':'message answer'
   };
   function qCands(tok){
-    var out = [tok], i, arr;
+    var out = [tok], i, arr, stem = '';
+    if(isEN()){
+      /* 가벼운 어미 처리: resigning/resigned/resigns → resign */
+      if(/ing$/.test(tok) && tok.length > 5) stem = tok.slice(0, -3);
+      else if(/ed$/.test(tok) && tok.length > 4) stem = tok.slice(0, -2);
+      else if(/s$/.test(tok) && tok.length > 3) stem = tok.slice(0, -1);
+      if(stem && stem !== tok) out.push(stem);
+    }
     if(isEN() && SYN_EN[tok]){
       arr = SYN_EN[tok].split(' ');
       for(i=0;i<arr.length;i++){ if(arr[i] && arr[i] !== tok) out.push(arr[i]); }
