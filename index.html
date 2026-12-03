@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
+<script>window.EN_VER="9e60b24707";</script>
 <meta charset="utf-8">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1962979284683698" crossorigin="anonymous"></script>
@@ -13768,7 +13769,8 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     EN_STATE = 'loading';
     EN_PROMISE = new Promise(function(res, rej){
       var xhr = new XMLHttpRequest();
-      xhr.open('GET', 'en.json?v=1', true);
+      xhr.open('GET', 'en.json?v=' + (window.EN_VER || '1'), true);
+      try{ xhr.setRequestHeader('Cache-Control', 'no-cache'); }catch(e0){}
       xhr.onload = function(){
         if(xhr.status >= 200 && xhr.status < 300){
           try{ EN = JSON.parse(xhr.responseText); EN_STATE = 'ready'; res(EN); }
