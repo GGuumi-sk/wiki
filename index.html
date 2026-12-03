@@ -13172,7 +13172,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
           if(d._match.indexOf(used) >= 0) score += 5;
           if(d._title.indexOf(used) >= 0) score += 8;
           if(d._keys.indexOf(used) >= 0) score += 3;
-          if(used === tokens[t]) score += 2;
+          if(used === tokens[t]) score += 6; else score -= 4;
           score += 1;
         }
         if(matched === 0) continue;
