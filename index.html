@@ -12708,6 +12708,9 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
   'use strict';
 
   var docEl = document.documentElement;
+  window.__wiki = {errs: [], lang: function(){ return LANG; }, en: function(){ return EN_STATE; }};
+  window.addEventListener('error', function(e){ try{ window.__wiki.errs.push(String(e.message)); }catch(_e){} });
+  window.addEventListener('unhandledrejection', function(e){ try{ window.__wiki.errs.push('rej: ' + String(e.reason && e.reason.message || e.reason)); }catch(_e){} });
   var docs = [];
   var bySlug = {};
   var activeDoc = null;
@@ -13938,7 +13941,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     if(btn) btn.classList.add('busy');
     if(lang === 'en'){
       loadEN().then(function(){
-        applyLangNow('en');
+        try{ applyLangNow('en'); }catch(err1){ try{ window.__wiki.errs.push('apply: ' + err1.message + ' @' + (err1.stack||'').split('\n')[1]); }catch(_e){} }
         if(btn) btn.classList.remove('busy');
       }, function(){
         if(btn) btn.classList.remove('busy');
@@ -14014,8 +14017,9 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
         applyLangNow('en', {quiet:true});
         showDoc(parseHash(), '');
         if(lb0) lb0.classList.remove('busy');
-      }, function(){
+      }, function(err0){
         if(lb0) lb0.classList.remove('busy');
+        try{ window.__wiki.errs.push('loadEN: ' + (err0 && err0.message || err0)); }catch(_e){}
       });
     }
     window.addEventListener('hashchange', route);
