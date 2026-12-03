@@ -424,6 +424,12 @@ html[data-theme="dark"] .sit-b:hover{border-color:#6fd39b;color:#6fd39b}
 }
 .noscript{padding:10px 14px;background:var(--warnbg);border-bottom:1px solid var(--warnline);color:var(--fg);font-size:13.5px;text-align:center}
 
+.en-note{margin:10px 0 0;padding:8px 12px;border:1px solid var(--warnline);border-left:3px solid var(--warn);background:var(--warnbg);border-radius:8px;font-size:12.5px;line-height:1.65;color:var(--fg)}
+/* ---------- 언어 전환 KO / EN ---------- */
+.tbtn.langbtn{font-weight:800;letter-spacing:.02em}
+.tbtn.langbtn .gl{font-size:12.5px}
+.tbtn.langbtn.busy{opacity:.55;cursor:progress}
+@media (max-width:520px){#langBtn .gl{display:none}}
 /* ---------- 🗣️ 논리·수사학 전용 란 ---------- */
 html.kit-mode{--accent:#a3244f}
 html[data-theme="dark"].kit-mode{--accent:#ff8fae}
@@ -481,30 +487,33 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     <button class="tbtn" id="consultBtn" title="고민 상담소 · 내 상황에 맞는 문서 찾기">💬 <span class="lb">고민 상담</span></button>
     <button class="tbtn" id="randBtn" title="무작위 문서">🎲 <span class="lb">무작위</span></button>
     <button class="tbtn" id="themeBtn" title="라이트/다크 모드"><span class="ic" id="themeIc">🌙</span> <span class="lb" id="themeLb">다크</span></button>
+    <button class="tbtn langbtn" id="langBtn" type="button" title="Read this site in English" aria-label="Read this site in English"><span class="gl">🌐</span> <span class="lb" id="langLb">EN</span></button>
   </div>
 </header>
 
 <div class="overlay" id="overlay"></div>
 <div class="layout">
   <aside class="sidebar" id="sidebar">
-    <div class="sb-top"><b>사내외교실록</b><button type="button" id="closeSb" aria-label="메뉴 닫기">✕</button></div>
+    <div class="sb-top"><b id="sbBrand">사내외교실록</b><button type="button" id="closeSb" aria-label="메뉴 닫기">✕</button></div>
     <nav aria-label="분류" id="sbNav">
-      <div class="sb-h">둘러보기</div>
-      <a class="sb-i" href="#doc-main" data-doc="main"><span class="dot">◈</span>대문</a>
+      <div class="sb-h" id="sbH1">둘러보기</div>
+      <a class="sb-i" href="#doc-main" data-doc="main"><span class="dot">◈</span><span id="sbHomeLb">대문</span></a>
       <button class="sb-btn" id="consultBtn2" type="button">💬 고민 상담소 · 맞춤 문서 찾기</button>
       <button class="sb-btn" id="randBtn2" type="button">🎲 무작위 문서 열기</button>
       <div class="sb-filter"><input type="search" id="sbFilter" placeholder="예: 상사 눈치, 회식, 연차" aria-label="사이드바에서 문서 빠르게 찾기 — 쉬운 말로도 됩니다" autocomplete="off"><span class="sfi">🔍</span></div>
       <div id="sbGroups"></div>
-      <div class="sb-h">최근 수정</div>
+      <div class="sb-h" id="sbH2">최근 수정</div>
       <div class="sb-recent" id="recentBox"></div>
     </nav>
   </aside>
   <main class="content" id="content">
     <div class="wrap" id="wrap">
+    <div class="en-note" id="enNote" hidden></div>
     <div class="docbar">
       <div class="crumb" id="crumb"></div>
       <div class="r">
         <button class="mini" id="backBtn" type="button" title="이전 문서">← 이전</button>
+        <button class="mini" id="shareBtn" type="button" title="이 문서 링크 복사">🔗 <span id="shareLb">링크</span></button>
         <button class="mini" id="topBtn" type="button" title="맨 위로">↑ 위로</button>
       </div>
     </div>
@@ -12683,10 +12692,10 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
   </div>
 </section>
     <footer class="foot">
-      <p><b>사내외교실록(社內外交實錄)</b> — 직장 인간관계 백과 · 제3판 · 2026</p>
-      <p>이 위키는 학습과 자기 점검을 위한 <b>가상의 백과사전</b>입니다. 등장하는 인물·회사·상황은 모두 설명을 위한 예시이며 실제 개인·조직과 무관합니다. 학술 개념은 원전과 공개된 연구를 바탕으로 요약했으나, 효과의 크기와 적용 가능성은 개인과 조직에 따라 다릅니다. 이 문서는 건강·법률·노무 자문이 아니며, 반복되는 괴롭힘이나 부당한 대우에는 회사 규정과 공식 절차가 우선합니다.</p>
-      <p class="foot-links" style="margin-top:10px"><a href="https://gguumi-sk.github.io/wiki/about.html">사이트 소개</a><span class="sep" aria-hidden="true">·</span><a href="https://gguumi-sk.github.io/wiki/privacy.html">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="mailto:cafebraintraining@gmail.com">문의</a></p>
-      <p style="margin-top:8px;color:var(--fg2);font-size:11.5px"><span id="docCount">문서 230개</span> · 회원가입 없이 바로 읽기 · 고민 상담 엔진 내장</p>
+      <p id="footTitle"><b>사내외교실록(社內外交實錄)</b> — 직장 인간관계 백과 · 제3판 · 2026</p>
+      <p id="footBody">이 위키는 학습과 자기 점검을 위한 <b>가상의 백과사전</b>입니다. 등장하는 인물·회사·상황은 모두 설명을 위한 예시이며 실제 개인·조직과 무관합니다. 학술 개념은 원전과 공개된 연구를 바탕으로 요약했으나, 효과의 크기와 적용 가능성은 개인과 조직에 따라 다릅니다. 이 문서는 건강·법률·노무 자문이 아니며, 반복되는 괴롭힘이나 부당한 대우에는 회사 규정과 공식 절차가 우선합니다.</p>
+      <p class="foot-links" id="footLinks" style="margin-top:10px"><a href="https://gguumi-sk.github.io/wiki/about.html">사이트 소개</a><span class="sep" aria-hidden="true">·</span><a href="https://gguumi-sk.github.io/wiki/privacy.html">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="mailto:cafebraintraining@gmail.com">문의</a></p>
+      <p id="footMeta" style="margin-top:8px;color:var(--fg2);font-size:11.5px"><span id="docCount">문서 230개</span> · 회원가입 없이 바로 읽기 · 고민 상담 엔진 내장</p>
     </footer>
     </div><!-- /wrap -->
   </main>
@@ -12705,6 +12714,37 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
   var currentSlug = '';
   var fnTimer = null;
   var fnShownAt = 0;
+
+  /* ---------------- language (KO / EN) ---------------- */
+  var LANG = 'ko';
+  var EN = null;            // en.json 전체
+  var EN_STATE = 'none';    // none | loading | ready | failed
+  var EN_PROMISE = null;
+  var KO_T = {
+    brand: '사내외교실록', brandSuffix: ' — 사내외교실록',
+    toc: '목차', collapseAll: '모두 접기', expandAll: '모두 펼치기',
+    crumbHome: '대문', nickPre: '쉬운 말로는 · ',
+    searchNone: '“{q}” 에 해당하는 문서가 없습니다. 다른 말로 찾아보세요. (예: 공 뺏김, 말 끊김, 회식)',
+    searchHint: 'Enter 첫 결과 열기 · Esc 닫기', searchSyn: '‘{q}’을 ‘{r}’로도', searchLoose: '정확히 겹치는 문서는 없지만 가까운 순서입니다',
+    searchNick: '쉬운 말 · ', consultRx: '처방', consultRead: '바로 읽기 →', consultHit: '입력에서 <em>‘{q}’</em>를 읽었습니다',
+    consultStrong: '입력한 문장에서 대상·감정·행동 단어를 함께 읽어 고른 결과입니다. 문서 위쪽 인포박스의 <b>주의사항</b>까지 꼭 확인하세요.',
+    consultSoft: '정확히 맞는 표현은 없었지만, 단어가 겹치는 순서로 골랐습니다. 대상을 넣어 보세요(예: 상사·동료·후배·타 부서).',
+    consultMs: ' · {ms}ms · {n}개 문서에서 찾음',
+    consultEmpty: '고민을 한 문장으로 적어 주세요. 예: <b>“상사가 내 아이디어를 자기 것처럼 보고해요”</b>',
+    consultNoMatch: '입력에서 문서를 특정할 만한 단어를 찾지 못했습니다. 대신 <b>가장 많이 읽히는 세 문서</b>를 놓았습니다. 상황을 조금 더 구체적으로 쓰면 정확도가 올라갑니다.',
+    phWide: '쉬운 말로 검색 (예: 상사 눈치, 일 거절, 말 끊김, 회식, 지시 번복)', phNarrow: '쉬운 말로 검색 (예: 상사 눈치, 회식)',
+    themeLight: '라이트', themeDark: '다크', docCount: '문서 {n}개', kitNote: '말싸움·회의에서 지지 않는 기술 — 상황별 반격 대사',
+    copy: '링크', copied: '복사됨', copyTitle: '이 문서 링크 복사',
+    sitLabel: '상황별 빠른 찾기', sitHead: '상황으로 바로 찾기', sitSub: '전문용어 몰라도 됩니다. 지금 겪는 일을 하나 고르세요.'
+  };
+  function ti(k){ if(LANG === 'en' && EN && EN.ui && EN.ui[k] != null) return EN.ui[k]; return KO_T[k] || ''; }
+  function catLabel(c){ if(LANG === 'en' && EN && EN.cats && EN.cats[c]) return EN.cats[c].name; return c; }
+  function tpl(s, map){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return map[k] != null ? map[k] : m; }); }
+  function isEN(){ return LANG === 'en'; }
+  function track(name, params){
+    try{ if(window.gtag) window.gtag('event', name, params || {}); }catch(e){}
+  }
+  function docSlug(){ return currentSlug || 'main'; }
 
   function esc(s){
     return String(s).replace(/[&<>"]/g, function(c){
@@ -12794,7 +12834,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
 
     var toc = doc.querySelector('.toc');
     if(toc && items.length){
-      var html = '<div class="tt"><span>목차</span><button type="button" class="tocbtn">모두 접기</button></div><ol>';
+      var html = '<div class="tt"><span>' + ti('toc') + '</span><button type="button" class="tocbtn">' + ti('collapseAll') + '</button></div><ol>';
       for(var k=0;k<items.length;k++){
         html += '<li class="d' + items[k].lvl + '"><a href="#' + items[k].id + '" data-sec-id="' + items[k].id + '">' +
                 '<span class="n">' + items[k].num + '</span>' + esc(items[k].text) + '</a></li>';
@@ -12891,7 +12931,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       var caret = heads[k].querySelector('.caret');
       if(caret) caret.textContent = anyOpen ? '▸' : '▾';
     }
-    btn.textContent = anyOpen ? '모두 펼치기' : '모두 접기';
+    btn.textContent = anyOpen ? ti('expandAll') : ti('collapseAll');
   }
 
   function gotoSection(id){
@@ -12958,6 +12998,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
   function showDoc(slug, secText){
     var doc = bySlug[slug] || bySlug.main;
     if(!doc) return;
+    ensureDocLang(doc);
     if(activeDoc === doc){ if(secText) scrollToText(secText); return; }
     activeDoc = doc;
     currentSlug = doc.dataset.slug;
@@ -12966,7 +13007,8 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     doc.classList.add('active');
     updateCrumb(doc);
     updateSidebar();
-    document.title = (doc.dataset.title || '대문') + ' — 사내외교실록';
+    document.title = (doc.dataset.title || ti('crumbHome')) + ti('brandSuffix');
+    track('doc_open', {slug: currentSlug, cat: doc.dataset.cat, lang: LANG, ref: doc.dataset.slug === 'main' ? 'home' : 'doc'});
     closeSearch();
     closeSidebar();
     window.scrollTo(0, 0);
@@ -13013,8 +13055,8 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     crumb.style.display = isMain ? 'none' : 'flex';
     if(bar) bar.style.display = isMain ? 'none' : 'flex';
     if(isMain) return;
-    crumb.innerHTML = '<a href="#doc-main" data-doc="main">대문</a>' +
-      '<span class="sep">›</span><span>' + esc(doc.dataset.cat || '문서') + '</span>' +
+    crumb.innerHTML = '<a href="#doc-main" data-doc="main">' + esc(ti('crumbHome')) + '</a>' +
+      '<span class="sep">›</span><span>' + esc(catLabel(doc.dataset.cat || '')) + '</span>' +
       '<span class="sep">›</span><span class="cur">' + esc(doc.dataset.title || '') + '</span>';
   }
 
@@ -13101,7 +13143,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     if(!results.length){ results = scoreDocs(false); loose = results.length > 0; }
     var top = results.slice(0,8);
     if(!top.length){
-      box.innerHTML = '<div class="none">“' + esc(raw) + '” 에 해당하는 문서가 없습니다. 다른 말로 찾아보세요. (예: 공 뺏김, 말 끊김, 회식)</div>';
+      box.innerHTML = '<div class="none">' + esc(tpl(ti('searchNone'), {q: raw})) + '</div>';
       box.classList.add('open');
       return;
     }
@@ -13109,19 +13151,19 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     for(var r=0;r<top.length;r++){
       var dd = top[r].doc;
       html += '<a class="hit" href="#doc-' + dd.dataset.slug + '" data-doc="' + dd.dataset.slug + '">' +
-        '<span class="ht"><span class="ct">' + esc(dd.dataset.cat) + '</span>' +
+        '<span class="ht"><span class="ct">' + esc(catLabel(dd.dataset.cat)) + '</span>' +
         '<span class="ttl">' + highlight(dd.dataset.title, tokens) + '</span></span>' +
-        (dd.dataset.nick ? '<span class="nkl">쉬운 말 · ' + esc(dd.dataset.nick) + '</span>' : '') +
+        (dd.dataset.nick ? '<span class="nkl">' + esc(ti('searchNick')) + esc(dd.dataset.nick) + '</span>' : '') +
         '<span class="sn">' + snippet(pickSnippet(dd, tokens), tokens) + '</span></a>';
     }
     var synNotes = [];
     for(var st=0;st<tokens.length;st++){
-      if(SYN[tokens[st]] && SYN[tokens[st]] !== tokens[st]) synNotes.push('‘' + tokens[st] + '’을 ‘' + SYN[tokens[st]] + '’로도');
+      if(SYN[tokens[st]] && SYN[tokens[st]] !== tokens[st]) synNotes.push(tpl(ti('searchSyn'), {q: tokens[st], r: SYN[tokens[st]]}));
     }
     html += '<div class="hint">' +
-      (synNotes.length ? synNotes.join(' · ') + ' 찾았습니다 · ' : '') +
-      (loose ? '정확히 겹치는 문서는 없지만 가까운 순서입니다 · ' : '') +
-      'Enter 첫 결과 열기 · Esc 닫기</div>';
+      (synNotes.length ? synNotes.join(' · ') + ' · ' : '') +
+      (loose ? ti('searchLoose') + ' · ' : '') +
+      ti('searchHint') + '</div>';
     box.innerHTML = html;
     box.classList.add('open');
   }
@@ -13210,9 +13252,9 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       var isKit = c2 === KIT;
       var shut = isKit ? '' : (sbOpen[c2] ? '' : ' shut');
       html += '<div class="sb-grp' + shut + '"' + (isKit ? ' data-kit="1"' : '') + ' data-cat="' + esc(c2) + '">' +
-        '<button class="sb-gh" type="button" aria-expanded="' + (shut ? 'false' : 'true') + '"><span class="cv">▾</span><span>' + (isKit ? '🗣️ ' : '') + esc(c2) + '</span>' +
+        '<button class="sb-gh" type="button" aria-expanded="' + (shut ? 'false' : 'true') + '"><span class="cv">▾</span><span>' + (isKit ? '🗣️ ' : '') + esc(catLabel(c2)) + '</span>' +
         '<span class="cnt" data-n="' + list.length + '">' + list.length + '</span></button>' +
-        (isKit ? '<div class="sb-kitnote">말싸움·회의에서 지지 않는 기술 — 상황별 반격 대사</div>' : '') +
+        (isKit ? '<div class="sb-kitnote">' + esc(ti('kitNote')) + '</div>' : '') +
         '<div class="sb-items">';
       for(var j=0;j<list.length;j++){
         html += '<a class="sb-i" href="#doc-' + list[j].dataset.slug + '" data-doc="' + list[j].dataset.slug + '" title="' + esc(list[j].dataset.title) + '"><span class="dot">·</span><span class="nm">' + esc(list[j].dataset.title) + '</span>' +
@@ -13349,15 +13391,15 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       if(uniq.length >= 3) break;
     }
     if(uniq.length){
-      h = '<span class="cs-hit">입력에서 <em>‘' + esc(uniq.join('’ · ‘')) + '’</em>를 읽었습니다</span>';
+      h = '<span class="cs-hit">' + tpl(ti('consultHit'), {q: esc(uniq.join('’ · ‘'))}) + '</span>';
     }
     return '<div class="cs-res' + (idx === 0 ? ' top' : '') + '">' +
       '<div class="cs-rank">' + (idx + 1) + '</div>' +
-      '<div class="cs-main"><div class="cs-tags"><span class="tag">' + esc(d.dataset.cat) + '</span>' + h + '</div>' +
+      '<div class="cs-main"><div class="cs-tags"><span class="tag">' + esc(catLabel(d.dataset.cat)) + '</span>' + h + '</div>' +
       '<a class="cs-ttl" href="#doc-' + d.dataset.slug + '" data-doc="' + d.dataset.slug + '">' + esc(d.dataset.title) + '</a>' +
       (d.dataset.nick ? '<span class="cs-nk">쉬운 말 · ' + esc(d.dataset.nick) + '</span>' : '') +
-      '<p class="cs-rx"><b>처방</b> · ' + esc(d.dataset.rx || '') + '</p></div>' +
-      '<button class="cs-go" type="button" data-doc="' + d.dataset.slug + '">바로 읽기 →</button></div>';
+      '<p class="cs-rx"><b>' + esc(ti('consultRx')) + '</b> · ' + esc(d.dataset.rx || '') + '</p></div>' +
+      '<button class="cs-go" type="button" data-doc="' + d.dataset.slug + '">' + esc(ti('consultRead')) + '</button></div>';
   }
 
   function runConsult(raw){
@@ -13365,7 +13407,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     if(!box) return;
     var q = normInput(raw);
     if(!q){
-      box.innerHTML = '<div class="cs-empty">고민을 한 문장으로 적어 주세요. 예: <b>“상사가 내 아이디어를 자기 것처럼 보고해요”</b></div>';
+      box.innerHTML = '<div class="cs-empty">' + ti('consultEmpty') + '</div>';
       return;
     }
     var t0 = (window.performance && window.performance.now) ? window.performance.now() : new Date().getTime();
@@ -13378,14 +13420,14 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       for(i=0;i<fallback.length;i++){
         if(bySlug[fallback[i]]) html += csCard(bySlug[fallback[i]], i, []);
       }
-      box.innerHTML = '<div class="cs-empty">입력에서 문서를 특정할 만한 단어를 찾지 못했습니다. 대신 <b>가장 많이 읽히는 세 문서</b>를 놓았습니다. 상황을 조금 더 구체적으로 쓰면 정확도가 올라갑니다.</div>' + html;
+      box.innerHTML = '<div class="cs-empty">' + ti('consultNoMatch') + '</div>' + html;
       return;
     }
     for(i=0;i<res.length && i<3;i++){ html += csCard(res[i].doc, i, res[i].hits); }
-    var note = (strong < 9)
-      ? '정확히 맞는 표현은 없었지만, 단어가 겹치는 순서로 골랐습니다. 대상을 넣어 보세요(예: 상사·동료·후배·타 부서).'
-      : '입력한 문장에서 대상·감정·행동 단어를 함께 읽어 고른 결과입니다. 문서 위쪽 인포박스의 <b>주의사항</b>까지 꼭 확인하세요.';
-    box.innerHTML = html + '<p class="cs-note">' + note + ' · ' + (ms < 0.1 ? '0.1' : ms.toFixed(1)) + 'ms · ' + (docs.length - 1) + '개 문서에서 찾음</p>';
+    var note = (strong < 9) ? ti('consultSoft') : ti('consultStrong');
+    box.innerHTML = html + '<p class="cs-note">' + note + tpl(ti('consultMs'), {
+      ms: (ms < 0.1 ? '0.1' : ms.toFixed(1)), n: (docs.length - 1) }) + '</p>';
+    track('worry_match', {result_count: Math.min(res.length, 3), top_slug: res[0].doc.dataset.slug});
     if(window.matchMedia && window.matchMedia('(max-width:900px)').matches){
       var first = box.querySelector('.cs-res') || box;
       try{ first.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e2){}
@@ -13404,9 +13446,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     var q = document.getElementById('q');
     if(!q) return;
     var narrow = window.innerWidth < 560;
-    q.placeholder = narrow
-      ? '쉬운 말로 검색 (예: 상사 눈치, 회식)'
-      : '쉬운 말로 검색 (예: 상사 눈치, 일 거절, 말 끊김, 회식, 지시 번복)';
+    q.placeholder = narrow ? ti('phNarrow') : ti('phWide');
   }
 
   function setTheme(t){
@@ -13414,7 +13454,99 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     try{ localStorage.setItem('saenae-theme', t); }catch(e){}
     var ic = document.getElementById('themeIc'), lb = document.getElementById('themeLb');
     if(ic) ic.textContent = (t === 'dark') ? '☀️' : '🌙';
-    if(lb) lb.textContent = (t === 'dark') ? '라이트' : '다크';
+    if(lb) lb.textContent = (t === 'dark') ? ti('themeLight') : ti('themeDark');
+  }
+
+  /* ---------------- wire ---------------- */
+  function closeSidebar(){
+    var sb = document.getElementById('sidebar');
+    var ov = document.getElementById('overlay');
+    if(sb) sb.classList.remove('open');
+    if(ov) ov.classList.remove('on');
+  }
+
+  function fitPlaceholder(){
+    var q = document.getElementById('q');
+    if(!q) return;
+    var narrow = window.innerWidth < 560;
+    q.placeholder = narrow ? ti('phNarrow') : ti('phWide');
+  }
+
+  function setTheme(t){
+    docEl.setAttribute('data-theme', t);
+    try{ localStorage.setItem('saenae-theme', t); }catch(e){}
+    var ic = document.getElementById('themeIc'), lb = document.getElementById('themeLb');
+    if(ic) ic.textContent = (t === 'dark') ? '☀️' : '🌙';
+    if(lb) lb.textContent = (t === 'dark') ? ti('themeLight') : ti('themeDark');
+  }
+
+  function wireConsult(){
+    var ta = document.getElementById('csInput');
+    var go = document.getElementById('csGo');
+    if(go && !go._wired){ go._wired = true; go.addEventListener('click', function(){ runConsult(ta ? ta.value : ''); }); }
+    if(ta && !ta._wired){ ta._wired = true; ta.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' && !ev.shiftKey){ ev.preventDefault(); runConsult(ta.value); }
+    }); }
+    var chips = document.querySelectorAll('#csChips .chip');
+    for(var ci=0;ci<chips.length;ci++){
+      if(chips[ci]._wired) continue;
+      chips[ci]._wired = true;
+      chips[ci].addEventListener('click', function(){
+        var qv = this.getAttribute('data-q') || this.textContent;
+        var box = document.getElementById('csInput');
+        if(box) box.value = qv;
+        runConsult(qv);
+      });
+    }
+  }
+
+  function wireSits(){
+    var sitBtns = document.querySelectorAll('.sit-b');
+    var sitOut = document.getElementById('sitOut');
+    function closeSit(){
+      for(var i=0;i<sitBtns.length;i++){
+        sitBtns[i].classList.remove('on');
+        sitBtns[i].setAttribute('aria-expanded','false');
+      }
+      if(sitOut) sitOut.innerHTML = '';
+    }
+    for(var si=0;si<sitBtns.length;si++){
+      if(sitBtns[si]._wired) continue;
+      sitBtns[si]._wired = true;
+      sitBtns[si].addEventListener('click', function(){
+        var id = this.getAttribute('data-sit');
+        var panel = document.getElementById('sitp-' + id);
+        var wasOn = this.classList.contains('on');
+        closeSit();
+        if(wasOn || !panel || !sitOut) return;
+        sitOut.innerHTML = panel.innerHTML;
+        this.classList.add('on');
+        this.setAttribute('aria-expanded','true');
+        if(window.matchMedia && window.matchMedia('(max-width:900px)').matches){
+          var br = this.getBoundingClientRect();
+          if(br.top < 60 || br.bottom > window.innerHeight - 40){
+            var to = window.pageYOffset + br.top - 74;
+            try{ window.scrollTo({top: to, behavior:'smooth'}); }catch(e){ window.scrollTo(0, to); }
+          }
+        }
+      });
+    }
+  }
+
+  function openConsult(){
+    openDoc('main');
+    setTimeout(function(){
+      var c = document.getElementById('consult');
+      if(c){
+        try{ c.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ c.scrollIntoView(); }
+        setTimeout(function(){
+          try{ window.scrollBy({top: -66, behavior: 'smooth'}); }catch(e2){ window.scrollBy(0, -66); }
+        }, 260);
+        c.classList.add('focus');
+      }
+      var ta = document.getElementById('csInput');
+      if(ta){ try{ ta.focus({preventScroll:true}); }catch(e){ try{ ta.focus(); }catch(e2){} } }
+    }, 260);
   }
 
   function wire(){
@@ -13466,22 +13598,6 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     if(rb) rb.addEventListener('click', randomDoc);
     if(rb2) rb2.addEventListener('click', randomDoc);
 
-    /* 고민 상담소 */
-    function openConsult(){
-      openDoc('main');
-      setTimeout(function(){
-        var c = document.getElementById('consult');
-        if(c){
-          try{ c.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ c.scrollIntoView(); }
-          setTimeout(function(){
-            try{ window.scrollBy({top: -66, behavior: 'smooth'}); }catch(e2){ window.scrollBy(0, -66); }
-          }, 260);
-          c.classList.add('focus');
-        }
-        var ta = document.getElementById('csInput');
-        if(ta){ try{ ta.focus({preventScroll:true}); }catch(e){ try{ ta.focus(); }catch(e2){} } }
-      }, 260);
-    }
     var cbtn = document.getElementById('consultBtn'), cbtn2 = document.getElementById('consultBtn2');
     if(cbtn) cbtn.addEventListener('click', openConsult);
     if(cbtn2) cbtn2.addEventListener('click', function(){ closeSidebar(); openConsult(); });
@@ -13491,50 +13607,8 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       kbtn.setAttribute('aria-label', '말에서 지지 않는 기술 — 논리·수사학 전용 란 열기');
     }
 
-    var ta = document.getElementById('csInput');
-    var go = document.getElementById('csGo');
-    if(go) go.addEventListener('click', function(){ runConsult(ta ? ta.value : ''); });
-    if(ta) ta.addEventListener('keydown', function(ev){
-      if(ev.key === 'Enter' && !ev.shiftKey){ ev.preventDefault(); runConsult(ta.value); }
-    });
-    var chips = document.querySelectorAll('#csChips .chip');
-    for(var ci=0;ci<chips.length;ci++){
-      chips[ci].addEventListener('click', function(){
-        var qv = this.getAttribute('data-q') || this.textContent;
-        if(ta) ta.value = qv;
-        runConsult(qv);
-      });
-    }
-
-    /* 상황별 빠른 버튼 */
-    var sitBtns = document.querySelectorAll('.sit-b');
-    var sitOut = document.getElementById('sitOut');
-    function closeSit(){
-      for(var i=0;i<sitBtns.length;i++){
-        sitBtns[i].classList.remove('on');
-        sitBtns[i].setAttribute('aria-expanded','false');
-      }
-      if(sitOut) sitOut.innerHTML = '';
-    }
-    for(var si=0;si<sitBtns.length;si++){
-      sitBtns[si].addEventListener('click', function(){
-        var id = this.getAttribute('data-sit');
-        var panel = document.getElementById('sitp-' + id);
-        var wasOn = this.classList.contains('on');
-        closeSit();
-        if(wasOn || !panel || !sitOut) return;
-        sitOut.innerHTML = panel.innerHTML;
-        this.classList.add('on');
-        this.setAttribute('aria-expanded','true');
-        if(window.matchMedia && window.matchMedia('(max-width:900px)').matches){
-          var br = this.getBoundingClientRect();
-          if(br.top < 60 || br.bottom > window.innerHeight - 40){
-            var to = window.pageYOffset + br.top - 74;
-            try{ window.scrollTo({top: to, behavior:'smooth'}); }catch(e){ window.scrollTo(0, to); }
-          }
-        }
-      });
-    }
+    wireConsult();
+    wireSits();
 
     var mb = document.getElementById('menuBtn');
     var sb = document.getElementById('sidebar');
@@ -13570,6 +13644,323 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       }
       if(ev.key === 'Escape'){ hideFn(); closeSidebar(); }
     });
+
+    var lb = document.getElementById('langBtn');
+    if(lb) lb.addEventListener('click', function(){
+      setLang(isEN() ? 'ko' : 'en');
+    });
+    var shb = document.getElementById('shareBtn');
+    if(shb) shb.addEventListener('click', copyShare);
+  }
+
+  /* ---------------- share ---------------- */
+  function shareURL(){
+    var base = location.origin + location.pathname;
+    return base + '?doc=' + encodeURIComponent(docSlug()) + '&lang=' + LANG;
+  }
+  function copyShare(){
+    var url = shareURL();
+    function done(ok){
+      var lb = document.getElementById('shareLb');
+      if(lb){
+        var old = lb.textContent;
+        lb.textContent = ok ? ti('copied') : url;
+        setTimeout(function(){ lb.textContent = ti('copy'); }, 1600);
+      }
+      if(ok) track('share_copy', {slug: docSlug(), lang: LANG});
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      try{
+        var t = document.createElement('textarea');
+        t.value = url; t.style.position = 'fixed'; t.style.top = '-1000px';
+        document.body.appendChild(t); t.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(t);
+        done(!!ok);
+      }catch(e){ done(false); }
+    }
+  }
+
+  /* ---------------- KO / EN engine ---------------- */
+  var UI_ORIG = null;
+  function inn(sel){ var e = document.querySelector(sel); return e ? e.innerHTML : ''; }
+  function captureUI(){
+    UI_ORIG = {
+      brand: inn('.brand b'), brandSub: inn('.brand span'), kit: inn('#kitBtn .lb'),
+      consult: inn('#consultBtn .lb'), rand: inn('#randBtn .lb'), theme: inn('#themeLb'),
+      sbH1: inn('#sbH1'), sbH2: inn('#sbH2'), sbHome: inn('#sbHomeLb'), sbBrand: inn('#sbBrand'),
+      sbConsult: inn('#consultBtn2'), sbRand: inn('#randBtn2'),
+      back: inn('#backBtn'), top: inn('#topBtn'), share: inn('#shareLb'),
+      footTitle: inn('#footTitle'), footBody: inn('#footBody'), footLinks: inn('#footLinks'), footMeta: inn('#footMeta'),
+      qPh: (document.getElementById('q') || {}).placeholder || '',
+      qLabel: (document.getElementById('q') || {}).getAttribute ? document.getElementById('q').getAttribute('aria-label') : '',
+      sbFPh: (document.getElementById('sbFilter') || {}).placeholder || '',
+      menuLabel: (document.getElementById('menuBtn') || {}).getAttribute ? document.getElementById('menuBtn').getAttribute('aria-label') : '',
+      title: document.title,
+      desc: (document.querySelector('meta[name="description"]') || {}).content || ''
+    };
+  }
+  function setInn(sel, html){ var e = document.querySelector(sel); if(e && html != null) e.innerHTML = html; }
+  function applyStatic(){
+    var en = isEN() && EN;
+    var u = en ? EN.ui : UI_ORIG;
+    if(!UI_ORIG) return;
+    setInn('.brand b', en ? u.brand : UI_ORIG.brand);
+    setInn('.brand span', en ? u.brandSub : UI_ORIG.brandSub);
+    setInn('#sbBrand', en ? u.brand : UI_ORIG.sbBrand);
+    setInn('#kitBtn .lb', en ? u.btnKit : UI_ORIG.kit);
+    setInn('#consultBtn .lb', en ? u.btnConsult : UI_ORIG.consult);
+    setInn('#randBtn .lb', en ? u.btnRandom : UI_ORIG.rand);
+    setInn('#sbH1', en ? u.sbBrowse : UI_ORIG.sbH1);
+    setInn('#sbH2', en ? u.sbRecent : UI_ORIG.sbH2);
+    setInn('#sbHomeLb', en ? u.sbHome : UI_ORIG.sbHome);
+    setInn('#consultBtn2', en ? '💬 ' + u.sbConsult : UI_ORIG.sbConsult);
+    setInn('#randBtn2', en ? '🎲 ' + u.sbRandom : UI_ORIG.sbRand);
+    setInn('#backBtn', en ? u.back : UI_ORIG.back);
+    setInn('#topBtn', en ? u.top : UI_ORIG.top);
+    setInn('#shareLb', en ? u.shareCopy : UI_ORIG.share);
+    var shb = document.getElementById('shareBtn');
+    if(shb) shb.title = en ? u.shareHint : UI_ORIG.share;
+    var q = document.getElementById('q');
+    if(q){
+      q.setAttribute('aria-label', en ? u.searchLabel : UI_ORIG.qLabel);
+    }
+    var sf = document.getElementById('sbFilter');
+    if(sf) sf.placeholder = en ? u.sbFilterPh : UI_ORIG.sbFPh;
+    var mb = document.getElementById('menuBtn');
+    if(mb) mb.setAttribute('aria-label', en ? u.menu : UI_ORIG.menuLabel);
+    var kb = document.getElementById('kitBtn');
+    if(kb) kb.title = en ? u.btnKitTitle : '말에서 지지 않는 기술 — 논리·수사학 전용 란';
+    var cb = document.getElementById('consultBtn');
+    if(cb) cb.title = en ? u.btnConsultTitle : '고민 상담소 · 내 상황에 맞는 문서 찾기';
+    var rb = document.getElementById('randBtn');
+    if(rb) rb.title = en ? u.btnRandomTitle : '무작위 문서';
+    var langLb = document.getElementById('langLb');
+    if(langLb) langLb.textContent = en ? u.langOther : 'EN';
+    var langBtn = document.getElementById('langBtn');
+    if(langBtn) langBtn.title = en ? u.langOtherTitle : 'Read this site in English';
+    // footer
+    setInn('#footTitle', en ? u.footTitle : UI_ORIG.footTitle);
+    setInn('#footBody', en ? u.footBody : UI_ORIG.footBody);
+    setInn('#footLinks', en
+      ? '<a href="https://gguumi-sk.github.io/wiki/about.html?lang=en">' + u.footAbout + '</a><span class="sep" aria-hidden="true">·</span><a href="https://gguumi-sk.github.io/wiki/privacy.html?lang=en">' + u.footPrivacy + '</a><span class="sep" aria-hidden="true">·</span><a href="mailto:cafebraintraining@gmail.com">' + u.footContact + '</a>'
+      : UI_ORIG.footLinks);
+    setInn('#footMeta', en ? tpl(u.footMeta, {n: (docs.length - 1)}) : UI_ORIG.footMeta);
+    var note = document.getElementById('enNote');
+    if(note){ note.hidden = !en; if(en) note.textContent = u.disclaimerBar; }
+    document.title = en ? (u.htmlTitle) : UI_ORIG.title;
+    var md = document.querySelector('meta[name="description"]');
+    if(md){ md.setAttribute('content', en ? u.metaDesc : UI_ORIG.desc); }
+    fitPlaceholder();
+  }
+
+  function loadEN(){
+    if(EN) return Promise.resolve(EN);
+    if(EN_PROMISE) return EN_PROMISE;
+    EN_STATE = 'loading';
+    EN_PROMISE = new Promise(function(res, rej){
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'en.json?v=1', true);
+      xhr.onload = function(){
+        if(xhr.status >= 200 && xhr.status < 300){
+          try{ EN = JSON.parse(xhr.responseText); EN_STATE = 'ready'; res(EN); }
+          catch(e){ EN_STATE = 'failed'; rej(e); }
+        } else { EN_STATE = 'failed'; rej(new Error('HTTP ' + xhr.status)); }
+      };
+      xhr.onerror = function(){ EN_STATE = 'failed'; rej(new Error('network')); };
+      xhr.send();
+    });
+    return EN_PROMISE;
+  }
+
+  function saveAttrs(d){
+    if(d._koA) return;
+    d._koA = {
+      title: d.dataset.title, nick: d.dataset.nick, rx: d.dataset.rx, match: d.dataset.match,
+      tg: d.dataset.tg, keywords: d.dataset.keywords, updated: d.dataset.updated, cat: d.dataset.cat
+    };
+  }
+  function setDocEN(d, needBody){
+    var slug = d.dataset.slug, e = EN.docs[slug];
+    if(!e) return false;
+    saveAttrs(d);
+    d.dataset.title = e.title;
+    d.dataset.nick = e.nick || '';
+    d.dataset.rx = e.rx || '';
+    d.dataset.match = e.match || '';
+    d.dataset.tg = e.tg || '';
+    d.dataset.keywords = e.kw || '';
+    d._title = (e.title || '').toLowerCase();
+    d._nick = (e.nick || '').toLowerCase();
+    d._match = (e.match || '').toLowerCase();
+    d._rx = (e.rx || '').toLowerCase();
+    d._keys = (e.kw || '').toLowerCase();
+    if(!d._en){
+      if(needBody){
+        d.innerHTML = e.html;
+        d._en = true;
+        try{ prepare(d); }catch(err){}
+      } else {
+        d._pendingEN = true;
+        d._text = (e.srch || '').toLowerCase();
+        d._p = d._text;
+      }
+    }
+    return true;
+  }
+  function ensureDocLang(d){
+    if(!d) return d;
+    if(isEN() && d._pendingEN && !d._en && EN && EN.docs[d.dataset.slug]){
+      var e = EN.docs[d.dataset.slug];
+      d.innerHTML = e.html;
+      d._en = true;
+      d._pendingEN = false;
+      try{ prepare(d); }catch(err){}
+    }
+    return d;
+  }
+  function setDocKO(d){
+    if(d._koA){
+      d.dataset.title = d._koA.title; d.dataset.nick = d._koA.nick; d.dataset.rx = d._koA.rx;
+      d.dataset.match = d._koA.match; d.dataset.tg = d._koA.tg; d.dataset.keywords = d._koA.keywords;
+      d.dataset.updated = d._koA.updated; d.dataset.cat = d._koA.cat;
+    }
+    if(d._en && d._koHTML){
+      d.innerHTML = d._koHTML;
+      d._en = false;
+      try{ prepare(d); }catch(err){}
+    }
+    d._en = false;
+  }
+  function situationsHTML(){
+    var S = EN.sits;
+    var btns = '', panels = '';
+    for(var i=0;i<S.items.length;i++){
+      var it = S.items[i];
+      btns += '<button class="sit-b" type="button" data-sit="' + it.id + '" aria-expanded="false" aria-controls="sitp-' + it.id + '">#' + esc(it.label) + '</button>';
+      var cards = '';
+      for(var j=0;j<it.cards.length;j++){
+        var c = it.cards[j];
+        cards += '<a class="sit-card" href="#doc-' + c.slug + '" data-doc="' + c.slug + '"><b>' + esc(c.title) + '</b>' +
+          '<span class="st">' + esc(c.sub) + '</span><span class="sr">' + esc(c.rx) + '</span></a>';
+      }
+      panels += '<div class="sit-list" id="sitp-' + it.id + '" hidden>' + cards + '</div>';
+    }
+    return '<section class="sits" id="sits" aria-label="' + esc(S.label) + '">\n' +
+      '    <div class="sh">' + esc(S.head) + ' <span class="sm">' + esc(S.sub) + '</span></div>\n' +
+      '    <div class="sit-btns">' + btns + '</div>\n' +
+      '    <div class="sit-out" id="sitOut" aria-live="polite"></div>\n' +
+      '    <div class="sit-store" hidden>' + panels + '</div>\n  </section>';
+  }
+  function renderMainEN(){
+    var mainSection = bySlug['main'];
+    if(!mainSection || !EN || !EN.main) return;
+    if(!mainSection._koHTML) mainSection._koHTML = mainSection.innerHTML;
+    var html = EN.main.replace('<!--SITUATIONS-->', situationsHTML());
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    var sec = tmp.querySelector('section.doc');
+    if(!sec) return;
+    var attrs = {};
+    for(var i=0;i<sec.attributes.length;i++){ attrs[sec.attributes[i].name] = sec.attributes[i].value; }
+    mainSection.innerHTML = sec.innerHTML;
+    mainSection.dataset.title = attrs['data-title'] || 'Home';
+    mainSection.dataset.cat = attrs['data-cat'] || 'Guide';
+    mainSection.dataset.keywords = attrs['data-keywords'] || '';
+    mainSection._en = true;
+    try{ prepare(mainSection); }catch(e){}
+    wireConsult();
+    wireSits();
+  }
+  function renderMainKO(){
+    var mainSection = bySlug['main'];
+    if(!mainSection || !mainSection._koHTML) return;
+    mainSection.innerHTML = mainSection._koHTML;
+    mainSection.dataset.title = '대문'; mainSection.dataset.cat = '안내';
+    mainSection._en = false;
+    try{ prepare(mainSection); }catch(e){}
+    wireConsult();
+    wireSits();
+  }
+
+  function applyLangNow(lang, opts){
+    opts = opts || {};
+    var i, d;
+    if(lang === 'en'){
+      LANG = 'en';
+      docEl.setAttribute('lang', 'en');
+      renderMainEN();
+      for(i=0;i<docs.length;i++){
+        d = docs[i];
+        if(d.dataset.slug === 'main') continue;
+        setDocEN(d, d === activeDoc);
+      }
+    } else {
+      LANG = 'ko';
+      docEl.setAttribute('lang', 'ko');
+      renderMainKO();
+      for(i=0;i<docs.length;i++){
+        d = docs[i];
+        if(d.dataset.slug === 'main') continue;
+        setDocKO(d);
+      }
+    }
+    try{ localStorage.setItem('saenae-lang', LANG); }catch(e){}
+    applyStatic();
+    csIndex = null;
+    buildConsult();
+    buildSidebar();
+    buildRecent();
+    var cur = bySlug[currentSlug] || bySlug['main'];
+    updateCrumb(cur);
+    var dc = document.getElementById('docCount');
+    if(dc) dc.textContent = tpl(ti('docCount'), {n: docs.length - 1});
+    setTheme(docEl.getAttribute('data-theme') || 'light');
+    var q = document.getElementById('q');
+    if(q && q.value.trim()) doSearch();
+    closeSearch();
+    if(activeDoc && opts.keepScroll !== true){
+      window.scrollTo(0, 0);
+    }
+    var curd2 = bySlug[currentSlug];
+    if(curd2) document.title = (curd2.dataset.title || ti('crumbHome')) + ti('brandSuffix');
+    if(!opts.silent) track('lang_switch', {lang: LANG});
+  }
+
+  function setLang(lang){
+    if(lang === LANG && (lang !== 'en' || EN)) { return; }
+    var btn = document.getElementById('langBtn');
+    if(btn) btn.classList.add('busy');
+    if(lang === 'en'){
+      loadEN().then(function(){
+        applyLangNow('en');
+        if(btn) btn.classList.remove('busy');
+      }, function(){
+        if(btn) btn.classList.remove('busy');
+        var box = document.getElementById('sres');
+        if(box){ box.innerHTML = '<div class="none">' + esc(ti('loadFail')) + '</div>'; box.classList.add('open'); }
+      });
+    } else {
+      applyLangNow('ko');
+      if(btn) btn.classList.remove('busy');
+    }
+  }
+
+  function initialLang(){
+    var p = null;
+    try{ p = new URLSearchParams(location.search).get('lang'); }catch(e){}
+    if(p === 'en' || p === 'ko') return p;
+    try{ var s = localStorage.getItem('saenae-lang'); if(s === 'en' || s === 'ko') return s; }catch(e){}
+    return 'ko';
+  }
+  function initialDoc(){
+    var p = null;
+    try{ p = new URLSearchParams(location.search).get('doc'); }catch(e){}
+    if(p && bySlug[p]) return p;
+    return null;
   }
 
   function decorateMain(){
@@ -13589,11 +13980,13 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
   function init(){
     docs = Array.prototype.slice.call(document.querySelectorAll('section.doc'));
     for(var i=0;i<docs.length;i++){ bySlug[docs[i].dataset.slug] = docs[i]; }
+    for(var k0=0;k0<docs.length;k0++){ docs[k0]._koHTML = docs[k0].innerHTML; }
     for(var j=0;j<docs.length;j++){ try{ prepare(docs[j]); }catch(e){} }
     buildConsult();
     buildSidebar();
+    captureUI();
     var dc = document.getElementById('docCount');
-    if(dc) dc.textContent = '문서 ' + (docs.length - 1) + '개';
+    if(dc) dc.textContent = tpl(ti('docCount'), {n: docs.length - 1});
     buildRecent();
     decorateMain();
     fitPlaceholder();
@@ -13607,7 +14000,22 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       saved = prefers ? 'dark' : 'light';
     }
     setTheme(saved);
-    showDoc(parseHash(), '');
+    var wantDoc = initialDoc();
+    showDoc(wantDoc || parseHash(), '');
+    if(wantDoc && location.hash !== '#doc-' + wantDoc){
+      try{ history.replaceState(null, '', '#doc-' + wantDoc); }catch(e){ location.hash = 'doc-' + wantDoc; }
+    }
+    if(initialLang() === 'en'){
+      var lb0 = document.getElementById('langBtn');
+      if(lb0) lb0.classList.add('busy');
+      loadEN().then(function(){
+        applyLangNow('en', {quiet:true});
+        showDoc(parseHash(), '');
+        if(lb0) lb0.classList.remove('busy');
+      }, function(){
+        if(lb0) lb0.classList.remove('busy');
+      });
+    }
     window.addEventListener('hashchange', route);
     window.addEventListener('popstate', route);
   }
