@@ -13051,6 +13051,8 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     var crumb = document.getElementById('crumb');
     var bar = document.querySelector('.docbar');
     if(!crumb) return;
+    doc = doc || bySlug['main'];
+    if(!doc) return;
     var isMain = doc.dataset.slug === 'main';
     crumb.style.display = isMain ? 'none' : 'flex';
     if(bar) bar.style.display = isMain ? 'none' : 'flex';
@@ -13914,7 +13916,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     buildConsult();
     buildSidebar();
     buildRecent();
-    var cur = bySlug[currentSlug] || bySlug['main'];
+    var cur = bySlug[currentSlug] || activeDoc || bySlug['main'];
     updateCrumb(cur);
     var dc = document.getElementById('docCount');
     if(dc) dc.textContent = tpl(ti('docCount'), {n: docs.length - 1});
