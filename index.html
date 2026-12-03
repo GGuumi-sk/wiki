@@ -12777,8 +12777,31 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     '사수': '선배', '인사팀': '인사', '징계': '규정',
     '워라밸': '퇴근', '왕따': '따돌림', '해고': '퇴사', '기싸움': '대치', '속상': '서운'
   };
+  /* 영문 일상어 → 문서 키워드 확장 (영문 모드에서만 쓴다) */
+  var SYN_EN = {
+    'raise':'salary pay increase negotiation band', 'pay':'salary compensation negotiation',
+    'money':'salary pay compensation', 'quit':'resign resignation notice leaving',
+    'resign':'resignation notice', 'pto':'leave vacation holiday time-off',
+    'vacation':'leave pto holiday', 'boss':'manager supervisor',
+    'manager':'boss supervisor', 'promotion':'promoted title band review',
+    'promoted':'promotion review', 'micromanage':'micromanagement micromanaged control',
+    'micromanaging':'micromanagement control', 'toxic':'hostile abuse disrespect',
+    'balance':'boundaries overtime hours after-hours', 'overtime':'after-hours boundaries workload',
+    'gaslighting':'denial manipulation', 'credit':'recognition authorship ownership',
+    'burnout':'exhaustion depletion drained', 'tired':'exhaustion burnout',
+    'fired':'dismissal termination', 'layoff':'redundancy layoff',
+    'interview':'job-search hiring', 'holiday':'leave vacation',
+    'meeting':'facilitation agenda', 'email':'slack message tone',
+    'gossip':'rumour rumor gossip', 'bully':'harassment bullying',
+    'boundaries':'boundary', 'boundary':'boundaries', 'reply':'message answer'
+  };
   function qCands(tok){
-    var out = [tok];
+    var out = [tok], i, arr;
+    if(isEN() && SYN_EN[tok]){
+      arr = SYN_EN[tok].split(' ');
+      for(i=0;i<arr.length;i++){ if(arr[i] && arr[i] !== tok) out.push(arr[i]); }
+      return out;
+    }
     if(SYN[tok] && SYN[tok] !== tok) out.push(SYN[tok]);
     return out;
   }
