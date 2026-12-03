@@ -13931,6 +13931,9 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     }
     try{ localStorage.setItem('saenae-lang', LANG); }catch(e){}
     applyStatic();
+    fitPlaceholder();
+    var ciEl = document.getElementById('csInput');
+    if(ciEl) ciEl.placeholder = (LANG === 'en' && EN && EN.ui) ? EN.ui.csPh : (UI_ORIG.csPh || '');
     csIndex = null;
     buildConsult();
     buildSidebar();
