@@ -13989,7 +13989,8 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
     }
     var curd2 = bySlug[currentSlug];
     if(curd2) document.title = (curd2.dataset.title || ti('crumbHome')) + ti('brandSuffix');
-    if(!opts.silent) track('lang_switch', {lang: LANG});
+    // quiet도 인정: 초기 진입(?lang=en·저장 언어)에서 언어를 적용할 때는 이벤트를 찍지 않는다
+    if(!opts.silent && !opts.quiet) track('lang_switch', {lang: LANG});
   }
 
   function setLang(lang){
@@ -14071,7 +14072,7 @@ html[data-theme="dark"] .sb-grp[data-kit="1"] .sb-gh{color:#ff8fae}
       var lb0 = document.getElementById('langBtn');
       if(lb0) lb0.classList.add('busy');
       loadEN().then(function(){
-        applyLangNow('en', {quiet:true});
+        applyLangNow('en', {silent:true});
         showDoc(parseHash(), '');
         if(lb0) lb0.classList.remove('busy');
       }, function(err0){
